@@ -158,3 +158,6 @@
 .reviews video { width: 100%; max-width: 20rem; height: auto; aspect-ratio: 2 / 3; object-fit: cover; background: var(--color-paper-2); }
 .reviews blockquote { margin: 0; padding-left: var(--space-lg); border-left: var(--rule-ink) solid var(--color-accent); color: var(--color-ink-2); line-height: 1.5; }
 .reviews__by { color: var(--color-muted); font-weight: 500; }
+.price-now small.fx { font-size: var(--text-sm); margin-top: var(--space-xs, 0.25rem); }
+.tier__p small.fx { display: block; font-size: 0.75rem; }
+.tier__p small:not(.fx) { display: block; }

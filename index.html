@@ -46,7 +46,7 @@
         <a class="btn" data-wa href="https://t.me/assylz_a" target="_blank" rel="noopener">Записаться в Telegram</a>
         <a class="link" href="#book">Цены и запись</a>
       </div>
-      <p class="hero__note">Ранняя цена 1 690 ₹ - до 20 декабря. Вдвоём дешевле.</p>
+      <p class="hero__note">Ранняя цена 2 000 ₹ (≈ 1 800 ₽ · 10 000 ₸) - до 22 декабря. Вдвоём дешевле.</p>
     </div>
     <figure class="photo hero__photo">
       <img src="img/hero-portrait.jpg" width="1200" height="1440" alt="Вера Ма Амита Навадайа на закате" fetchpriority="high">
@@ -193,7 +193,7 @@
           <button type="button" class="seg__b" aria-pressed="true" data-mode="one">Иду один</button>
           <button type="button" class="seg__b" aria-pressed="false" data-mode="two">Идём вдвоём</button>
         </div>
-        <p class="price-now"><span data-price>1 690 ₹</span><small data-price-note>за участника при оплате до 20 декабря</small></p>
+        <p class="price-now"><span data-price>2 000 ₹</span><small class="fx" data-price-fx>≈ 1 800 ₽ · 10 000 ₸</small><small data-price-note>за участника при оплате до 22 декабря</small></p>
         <p class="countdown" data-countdown hidden></p>
         <div class="actions">
           <a class="btn" data-wa href="https://t.me/assylz_a" target="_blank" rel="noopener">Забронировать место</a>
@@ -202,9 +202,9 @@
         <p class="hero__note">Бронь - после оплаты. Точную локацию в Мандреме пришлём в группу участников.</p>
       </div>
       <ol class="tiers">
-        <li data-tier="early"><div><h3>Ранняя запись</h3><p>оплата до 20 декабря включительно</p></div><p class="tier__p"><span>1 690 ₹</span><small>вдвоём 2 990 ₹</small></p></li>
-        <li data-tier="regular"><div><h3>Обычная цена</h3><p>оплата 21-23 декабря</p></div><p class="tier__p"><span>1 990 ₹</span><small>вдвоём 3 490 ₹</small></p></li>
-        <li data-tier="door"><div><h3>В день ретрита</h3><p>24 декабря, если останутся места</p></div><p class="tier__p"><span>2 490 ₹</span><small>вдвоём 4 490 ₹</small></p></li>
+        <li data-tier="early"><div><h3>Ранняя запись</h3><p>оплата до 22 декабря включительно</p></div><p class="tier__p"><span>2 000 ₹</span><small class="fx">≈ 1 800 ₽ · 10 000 ₸</small><small>вдвоём 3 500 ₹</small></p></li>
+        <li data-tier="regular"><div><h3>Обычная цена</h3><p>оплата 23 декабря</p></div><p class="tier__p"><span>2 500 ₹</span><small class="fx">≈ 2 250 ₽ · 12 500 ₸</small><small>вдвоём 4 500 ₹</small></p></li>
+        <li data-tier="door"><div><h3>В день ретрита</h3><p>24 декабря, если останутся места</p></div><p class="tier__p"><span>3 000 ₹</span><small class="fx">≈ 2 700 ₽ · 15 000 ₸</small><small>вдвоём 5 000 ₹</small></p></li>
       </ol>
     </div>
   </div>
@@ -233,9 +233,9 @@
 <script>
 (() => {
   const T = [
-    { id: 'early', until: '2026-12-20T23:59:59+05:30', one: 1690, two: 2990, note: 'при оплате до 20 декабря', next: 'обычной' },
-    { id: 'regular', until: '2026-12-23T23:59:59+05:30', one: 1990, two: 3490, note: 'при оплате до 23 декабря', next: 'цены дня ретрита' },
-    { id: 'door', until: '2026-12-24T19:00:00+05:30', one: 2490, two: 4490, note: 'в день ретрита', next: '' }
+    { id: 'early', until: '2026-12-22T23:59:59+05:30', one: 2000, two: 3500, fx: { one: '≈ 1 800 ₽ · 10 000 ₸', two: '≈ 3 200 ₽ · 17 500 ₸' }, note: 'при оплате до 22 декабря', next: 'обычной' },
+    { id: 'regular', until: '2026-12-23T23:59:59+05:30', one: 2500, two: 4500, fx: { one: '≈ 2 250 ₽ · 12 500 ₸', two: '≈ 4 100 ₽ · 22 500 ₸' }, note: 'при оплате 23 декабря', next: 'цены дня ретрита' },
+    { id: 'door', until: '2026-12-24T19:00:00+05:30', one: 3000, two: 5000, fx: { one: '≈ 2 700 ₽ · 15 000 ₸', two: '≈ 4 500 ₽ · 25 000 ₸' }, note: 'в день ретрита', next: '' }
   ];
   const fmt = (n) => n.toLocaleString('ru-RU').replace(/\u00a0/g, ' ') + ' ₹';
   const now = Date.now();
@@ -250,6 +250,7 @@
   const wa = 'https://t.me/assylz_a';
   const render = () => {
     $('[data-price]').textContent = fmt(tier[mode]);
+    $('[data-price-fx]').textContent = tier.fx[mode];
     $('[data-price-note]').textContent = (mode === 'two' ? 'за двоих ' : 'за участника ') + tier.note;
     document.querySelectorAll('[data-wa]').forEach((a) => { a.href = wa; });
   };
