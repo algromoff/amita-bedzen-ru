@@ -196,7 +196,7 @@
         <p class="price-now"><span data-price>2 000 ₹</span><small class="fx" data-price-fx>≈ 1 800 ₽ · 10 000 ₸</small><small data-price-note>за участника при оплате до 22 декабря</small></p>
         <p class="countdown" data-countdown hidden></p>
         <div class="actions">
-          <a class="btn" data-wa href="https://t.me/assylz_a" target="_blank" rel="noopener">Забронировать место</a>
+          <a class="btn" data-pay href="https://t.me/assylz_a" target="_blank" rel="noopener">Забронировать место</a>
           <a class="phone" href="https://t.me/assylz_a" target="_blank" rel="noopener">Telegram @assylz_a</a>
         </div>
         <p class="hero__note">Бронь - после оплаты. Точную локацию в Мандреме пришлём в группу участников.</p>
@@ -233,9 +233,9 @@
 <script>
 (() => {
   const T = [
-    { id: 'early', until: '2026-12-22T23:59:59+05:30', one: 2000, two: 3500, fx: { one: '≈ 1 800 ₽ · 10 000 ₸', two: '≈ 3 200 ₽ · 17 500 ₸' }, note: 'при оплате до 22 декабря', next: 'обычной' },
-    { id: 'regular', until: '2026-12-23T23:59:59+05:30', one: 2500, two: 4500, fx: { one: '≈ 2 250 ₽ · 12 500 ₸', two: '≈ 4 100 ₽ · 22 500 ₸' }, note: 'при оплате 23 декабря', next: 'цены дня ретрита' },
-    { id: 'door', until: '2026-12-24T19:00:00+05:30', one: 3000, two: 5000, fx: { one: '≈ 2 700 ₽ · 15 000 ₸', two: '≈ 4 500 ₽ · 25 000 ₸' }, note: 'в день ретрита', next: '' }
+    { id: 'early', until: '2026-12-22T23:59:59+05:30', one: 2000, two: 3500, rub: { one: 1800, two: 3200 }, fx: { one: '≈ 1 800 ₽ · 10 000 ₸', two: '≈ 3 200 ₽ · 17 500 ₸' }, note: 'при оплате до 22 декабря', next: 'обычной' },
+    { id: 'regular', until: '2026-12-23T23:59:59+05:30', one: 2500, two: 4500, rub: { one: 2250, two: 4100 }, fx: { one: '≈ 2 250 ₽ · 12 500 ₸', two: '≈ 4 100 ₽ · 22 500 ₸' }, note: 'при оплате 23 декабря', next: 'цены дня ретрита' },
+    { id: 'door', until: '2026-12-24T19:00:00+05:30', one: 3000, two: 5000, rub: { one: 2700, two: 4500 }, fx: { one: '≈ 2 700 ₽ · 15 000 ₸', two: '≈ 4 500 ₽ · 25 000 ₸' }, note: 'в день ретрита', next: '' }
   ];
   const fmt = (n) => n.toLocaleString('ru-RU').replace(/\u00a0/g, ' ') + ' ₹';
   const now = Date.now();
@@ -248,11 +248,19 @@
     else if (Date.parse(t.until) < now) li.classList.add('is-past');
   });
   const wa = 'https://t.me/assylz_a';
+  const PRODUCT = 'Доступ к материалам ретрита «Искусство осознанного сближения»';
+  const payUrl = (rub) => 'https://grmv8.payform.ru/?' + new URLSearchParams({
+    'products[0][name]': PRODUCT + (mode === 'two' ? ', на двоих' : ''),
+    'products[0][price]': String(rub), 'products[0][quantity]': '1', 'do': 'pay'
+  });
   const render = () => {
     $('[data-price]').textContent = fmt(tier[mode]);
     $('[data-price-fx]').textContent = tier.fx[mode];
     $('[data-price-note]').textContent = (mode === 'two' ? 'за двоих ' : 'за участника ') + tier.note;
     document.querySelectorAll('[data-wa]').forEach((a) => { a.href = wa; });
+    const pay = $('[data-pay]');
+    pay.href = payUrl(tier.rub[mode]);
+    pay.textContent = 'Оплатить ' + tier.rub[mode].toLocaleString('ru-RU').replace(/\u00a0/g, ' ') + ' ₽';
   };
   document.querySelectorAll('.seg__b').forEach((b) => b.addEventListener('click', () => {
     mode = b.dataset.mode;
