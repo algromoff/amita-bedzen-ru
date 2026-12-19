@@ -248,18 +248,15 @@
     else if (Date.parse(t.until) < now) li.classList.add('is-past');
   });
   const wa = 'https://t.me/assylz_a';
-  const PRODUCT = 'Доступ к материалам ретрита «Искусство осознанного сближения»';
-  const payUrl = (rub) => 'https://grmv8.payform.ru/?' + new URLSearchParams({
-    'products[0][name]': PRODUCT + (mode === 'two' ? ', на двоих' : ''),
-    'products[0][price]': String(rub), 'products[0][quantity]': '1', 'do': 'pay'
-  });
+  const payUrl = () => '/pay/' + (mode === 'two' ? '?n=2' : '');
   const render = () => {
     $('[data-price]').textContent = fmt(tier[mode]);
     $('[data-price-fx]').textContent = tier.fx[mode];
     $('[data-price-note]').textContent = (mode === 'two' ? 'за двоих ' : 'за участника ') + tier.note;
     document.querySelectorAll('[data-wa]').forEach((a) => { a.href = wa; });
     const pay = $('[data-pay]');
-    pay.href = payUrl(tier.rub[mode]);
+    pay.href = payUrl();
+    pay.removeAttribute('target');
     pay.textContent = 'Оплатить ' + tier.rub[mode].toLocaleString('ru-RU').replace(/\u00a0/g, ' ') + ' ₽';
   };
   document.querySelectorAll('.seg__b').forEach((b) => b.addEventListener('click', () => {

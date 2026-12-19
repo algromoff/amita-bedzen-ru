@@ -542,9 +542,9 @@ window.addEventListener("message", function (event) {
 <script>
 (function () {
   var T = [
-    {until: "2026-12-22T23:59:59+05:30", one: 1800, two: 3200, note: "ранняя цена до 22 декабря, дальше 2 250 ₽"},
-    {until: "2026-12-23T23:59:59+05:30", one: 2250, two: 4100, note: "цена 23 декабря, в день ретрита 2 700 ₽"},
-    {until: "2026-12-24T19:00:00+05:30", one: 2700, two: 4500, note: "цена в день ретрита, если остались места"}
+    {until: "2026-12-22T23:59:59+05:30", one: 1800, two: 3200, note: {one: "ранняя цена до 22 декабря, дальше 2 250 ₽", two: "ранняя цена до 22 декабря, дальше 4 100 ₽"}},
+    {until: "2026-12-23T23:59:59+05:30", one: 2250, two: 4100, note: {one: "цена 23 декабря, в день ретрита 2 700 ₽", two: "цена 23 декабря, в день ретрита 4 500 ₽"}},
+    {until: "2026-12-24T19:00:00+05:30", one: 2700, two: 4500, note: {one: "цена в день ретрита, если остались места", two: "цена в день ретрита, если остались места"}}
   ];
   var now = Date.now();
   var tier = T.filter(function (t) { return now <= Date.parse(t.until); })[0] || T[2];
@@ -559,7 +559,7 @@ window.addEventListener("message", function (event) {
     PARAMS.products[0].price = rub;
     PARAMS.products[0].name = NAME + (mode === "two" ? ", на двоих" : "");
     document.getElementById("pnote").textContent = mode === "two" ? "за двоих" : "за участника";
-    document.getElementById("tier-line").textContent = tier.note.replace(/(\d) (\d)/g, "$1\u00a0$2");
+    document.getElementById("tier-line").textContent = tier.note[mode].replace(/(\d) (\d)/g, "$1\u00a0$2");
     Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
     });
